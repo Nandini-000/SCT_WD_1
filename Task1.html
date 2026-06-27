@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Navigation Menu</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        min-height:200vh; /* Demo scrolling */
+        background:#f4f4f4;
+    }
+
+    /* Navigation Bar */
+    nav{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        padding:20px 50px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        background:transparent;
+        transition:all 0.3s ease;
+        z-index:1000;
+    }
+
+    /* Navbar after scrolling */
+    nav.scrolled{
+        background:#1e293b;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        padding:15px 50px;
+    }
+
+    .logo{
+        color:white;
+        font-size:1.8rem;
+        font-weight:bold;
+    }
+
+    ul{
+        display:flex;
+        list-style:none;
+        gap:25px;
+    }
+
+    ul li a{
+        text-decoration:none;
+        color:white;
+        font-size:1rem;
+        padding:8px 15px;
+        border-radius:6px;
+        transition:all 0.3s ease;
+    }
+
+    /* Hover Effect */
+    ul li a:hover{
+        background:#38bdf8;
+        color:#fff;
+        transform:translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero{
+        height:100vh;
+        background:linear-gradient(135deg,#0f172a,#334155);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .content{
+        padding:100px 50px;
+    }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="logo">MySite</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>Interactive Navigation Menu</h1>
+</section>
+
+<section class="content">
+    <h2>Scroll Down</h2>
+    <p>
+        The navigation bar changes color when you scroll and menu items
+        react with a hover animation.
+    </p>
+</section>
+
+<script>
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+</script>
+
+</body>
+</html>
